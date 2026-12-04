@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>What are AI Model Tokens?</title>
+        <meta charset="utf-8">
+        <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16x16.png">
+        <link rel="manifest" href="../img/site.webmanifest">
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+        
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-SQ6LRSEYQ9"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+        
+            gtag('config', 'G-SQ6LRSEYQ9');
+        </script>
+        
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="../styles.css">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+            $(document).ready(function(){
+                $("#menu").click(function(){
+                    if($('#menu-container').is(':visible')){ 
+                        $("#menu-container").slideUp("slow", function() {
+                            // Animation complete.
+                        });
+                    }
+                    else {
+                        $("#menu-container").slideDown("slow", function() {
+                            // Animation complete.
+                        });
+                    } 
+                });
+                });
+        </script>
+    </head>
+    <body>
+        <div class="page">
+            <header>
+            </header>
+            <nav class="nav-desktop">
+                <div class="desktop container">
+                    <h3 class="name">TOM WARSOP</h3>
+                    <ul class="layout">
+                        <li><a href="../index.html">HOME</a></li>
+                        <li><a href="../aboutme.html">ABOUT ME</a></li>
+                        <li><a href="../blog.html" class="selected">BLOG</a></li>
+                        <li><a href="../projects.html">PROJECTS</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <nav class="nav-mobile">
+                <div class="desktop container bar">
+                    <h3 class="name">TOM WARSOP</h3>
+                    <button class="burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                        <span></span>
+                    </button>                                        
+                </div>
+            </nav>
+            <div class="clear-both"></div>
+
+            <div class="container content layout" style="position: relative;">
+                <div class="menu" id="mobile-menu" aria-label="Main">
+                    <ul class="menu_list">
+                        <li class="menu_item">
+                            <a class="menu_link" href="../index.html">Home</a>
+                        </li>
+                        <li class="menu_item">
+                            <a class="menu_link" href="../aboutme.html">About me</a>
+                        </li>
+                        <li class="menu_item">
+                            <a class="menu_link" href="../blog.html" aria-current="page">Blog</a>
+                        </li>
+                        <li class="menu_item">
+                            <a class="menu_link" href="../projects.html">Projects</a>
+                        </li>
+                    </ul>
+                </div>
+                <article class="article">
+                    <header class="article-head">
+                        <a class="cue" href="../blog.html"><span aria-hidden="true">&larr;</span> All posts</a>
+                        <h1>What are AI Model Tokens?</h1>
+                        <time class="lead" datetime="xxxx-xx-xx">xxxx/xx/xx</time>
+                        <ul class="tags" aria-label="Tags">
+                            <li>AI</li>
+                            <li>Tokens</li>
+                        </ul>
+                    </header>
+
+                    <div class="prose">
+                        <h2>Introduction</h2>
+
+                        <img  style="width:70%"  src="img/xxxx-xx-xx-what-are-ai-model-tokens/LLM Token.png" />
+
+                        <h2>The End</h2>
+                    </div>
+                </article>
+            </div>
+
+            <footer>
+                <div class="container footer-container">
+                    <span>Copyright &#169; <script>document.write(new Date().getFullYear())</script> Tom Warsop</span>
+                    <span>Last Updated: 2026/11/14 (v3.0.2) &middot; <a href="../versioning.html">Versioning</a></span>
+                </div>
+            </footer>
+        </div>
+        <script src="../mobile-menu.js"></script>
+    </body>
+</html>
