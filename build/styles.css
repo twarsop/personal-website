@@ -859,6 +859,12 @@ a.cue:hover, a.cue:focus-visible,
   border-radius: 10px;
 }
 
+/* diagrams sit on the page background, so they don't need the frame */
+.prose img.diagram {
+  border: none;
+  border-radius: 0;
+}
+
 /* the narrower images get too small to read on phones */
 @media (max-width: 600px) {
   .prose img { width: 100% !important; }

@@ -41,7 +41,31 @@
                     <div class="prose">
                         <h2>Introduction</h2>
 
-                        <img  style="width:70%" src="img/xxxx-xx-xx-what-are-ai-model-tokens/LLM Token.svg" />
+                        <p>
+                            One of the usage metrics you might see when using AI agents/models/LLMs (whatever you want ot refer to them as) are tokens. But what is a token?
+                        </p>
+
+                        <p>
+                            To try and put it simply, its a basic unit a lognugage that model reads or writes. Think of it as a chunk of text, sort of like a word. But it might not be a whole word. It could be part of a word. It's a middle ground between single letters and whole words. Common wrods will get a single token, rare words may be split into many tokens.
+                        </p>
+
+                        <p>
+                            But it goes further, a model doesn't use these "word" tokens directly, it actually convers them into IDs based off the vocabulary in the the tokeniser. This goes the other way too for the the output. The following diagram explains all of the above in a bit more detail.
+                        </p>
+
+                        <img class="diagram" style="width:80%" src="img/xxxx-xx-xx-what-are-ai-model-tokens/LLM Token.svg" alt="How text is split into tokens, turned into IDs, and back into text" />
+
+                        <p>
+                            One thing to be careful of is that input and output tokens could be billed at different rates.
+                        </p>
+
+                        <p>
+                            Tokens are not standardised across AI models or providers. Explain why...
+                        </p>
+
+                        <p>
+                            Tiktoken example
+                        </p>
 
                         <h2>The End</h2>
                     </div>
