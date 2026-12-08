@@ -100,25 +100,25 @@
                         <h2>Introduction</h2>
 
                         <p>
-                            One of the usage metrics you might see when using AI agents/models/LLMs (whatever you want ot refer to them as) are tokens. But what is a token?
+                            One of the usage metrics you might see when using AI agents/models/LLMs (whatever you want to refer to them as) is tokens. But what is a token?
                         </p>
 
                         <p>
-                            To try and put it simply, its a basic unit a lognugage that model reads or writes. Think of it as a chunk of text, sort of like a word. But it might not be a whole word. It could be part of a word. It's a middle ground between single letters and whole words. Common wrods will get a single token, rare words may be split into many tokens.
+                            To try and put it simply, it's the basic unit of language that a model reads or writes. Think of it as a chunk of text, sort of like a word. But it might not be a whole word. It could be part of a word. It's a middle ground between single letters and whole words. Common words will get a single token, rare words may be split into many tokens.
                         </p>
 
                         <p>
-                            But it goes further, a model doesn't use these "word" tokens directly, it actually convers them into IDs based off the vocabulary in the the tokeniser. This goes the other way too for the the output. The following diagram explains all of the above in a bit more detail.
+                            But it goes further, a model doesn't use these "word" tokens directly, it actually converts them into IDs based on the vocabulary in the tokeniser. This goes the other way too for the output. The following diagram explains all of the above in a bit more detail.
                         </p>
 
                         <img class="diagram" style="width:80%" src="img/xxxx-xx-xx-what-are-ai-model-tokens/LLM Token.svg" alt="How text is split into tokens, turned into IDs, and back into text" />
 
                         <p>
-                            One thing to be careful of is that input and output tokens could be billed at different rates.
+                            One thing to be careful of is that input and output tokens are often billed at different rates, with output tokens usually costing more. Also, the input isn't just your latest message. In a chat, the whole conversation so far is typically sent to the model each time, so the number of input tokens grows with every message, even if what you type is short.
                         </p>
 
                         <p>
-                            Tokens are not standardised across AI models or providers because each model's tokeniser will have been trained on a different data set to try to create an optional vocabulary of tokens. There is a balance that needs to be struck between creating a token vocabulary that is too fine grained and so having lots of tokens and creating a token vocabulary that is not fine grained enough as to be able to represent the input language accurately. Also, different models could be targeted at different use cases and so the tokeniser trained on specific data sets to be optimal.
+                            Tokens are not standardised across AI models or providers because each model's tokeniser will have been trained on a different data set to try to create an optimal vocabulary of tokens. There is a balance that needs to be struck when choosing the size of the vocabulary. A small, fine-grained vocabulary (close to single letters) means each piece of text is split into lots of tokens, so it is slower and costs more to process. A large vocabulary (closer to whole words) means fewer tokens per piece of text, but it makes the model bigger, and rare words get very few training examples. Modern tokenisers sit somewhere in the middle, and they can always fall back to smaller pieces, so they can handle any text, even words they've never seen. Also, different models could be targeted at different use cases and so the tokeniser trained on specific data sets to be optimal.
                         </p>
 
                         <p>
@@ -128,7 +128,7 @@
                         <pre><code>import tiktoken
 
 if __name__ == "__main__":
-    # Pick an encoding. "o200k_base" is used by GPT-4o-era OpenAI models;
+    # Pick an encoding, "o200k_base" is used by recent (12/2026) OpenAI models
     enc = tiktoken.get_encoding("o200k_base")
     
     text = input("Enter some text: ")
@@ -184,7 +184,7 @@ Token count: 6
 Decoded: thisisamadeupword</code></pre>
 
                         <p>
-                            Notice that the tokens don't always follow the expected words boundaries.
+                            Notice that the tokens don't always follow the expected word boundaries.
                         </p>
 
                         <p>
@@ -192,6 +192,10 @@ Decoded: thisisamadeupword</code></pre>
                         </p>
 
                         <h2>The End</h2>
+
+                        <p>
+                            Tokens are the basic unit an AI model works in. They are what you're billed for, and they set the limit on how much a model can read and write in one go. Because every model has its own tokeniser, the same piece of text can be a different number of tokens (and so a different cost) on different models. Hopefully, the next time you see a token count, you'll have a better idea of what is actually being counted.
+                        </p>
                     </div>
                 </article>
             </div>
