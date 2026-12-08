@@ -111,7 +111,7 @@
                             But it goes further, a model doesn't use these "word" tokens directly, it actually converts them into IDs based on the vocabulary in the tokeniser. This goes the other way too for the output. The following diagram explains all of the above in a bit more detail.
                         </p>
 
-                        <img class="diagram" style="width:80%" src="img/xxxx-xx-xx-what-are-ai-model-tokens/LLM Token.svg" alt="How text is split into tokens, turned into IDs, and back into text" />
+                        <img class="diagram" style="width:80%" src="img/xxxx-xx-xx-what-are-ai-model-tokens/tokenisation.svg" alt="How text is split into tokens, turned into IDs, and back into text" />
 
                         <p>
                             One thing to be careful of is that input and output tokens are often billed at different rates, with output tokens usually costing more. Also, the input isn't just your latest message. In a chat, the whole conversation so far is typically sent to the model each time, so the number of input tokens grows with every message, even if what you type is short.
