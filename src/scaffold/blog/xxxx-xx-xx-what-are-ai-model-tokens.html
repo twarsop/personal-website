@@ -64,7 +64,73 @@
                         </p>
 
                         <p>
-                            Tiktoken example
+                            We can actually demonstrate how this tokenisation works using <a href="https://github.com/openai/tiktoken" target="_blank">OpenAI's tiktoken tokenisation library</a>. We can use this library to create a very simple script:
+                        </p>
+
+                        <pre><code>import tiktoken
+
+if __name__ == "__main__":
+    # Pick an encoding. "o200k_base" is used by GPT-4o-era OpenAI models;
+    enc = tiktoken.get_encoding("o200k_base")
+    
+    text = input("Enter some text: ")
+    
+    # Text -> list of integer token IDs
+    tokens = enc.encode(text)
+    print(f"Token IDs: {tokens}")
+    print(f"Token count: {len(tokens)}")
+
+    # See which piece of text each token represents
+    for t in tokens:
+        piece = enc.decode_single_token_bytes(t).decode("utf-8", errors="replace")
+        print(f"{t:>8} -> {piece!r}")
+
+    # Token IDs -> text (round-trips back to the original)
+    print(f"Decoded: {enc.decode(tokens)}")</code></pre>
+
+                        <p>
+                            And then we can execute the script and see what the tokeniser produces from the input:
+                        </p>
+
+                        <pre><code>Enter some text: hello world
+Token IDs: [24912, 2375]
+Token count: 2
+   24912 -> 'hello'
+    2375 -> ' world'
+Decoded: hello world</code></pre>
+
+                        <pre><code>Enter some text: hello,world
+Token IDs: [24912, 11, 24169]
+Token count: 3
+   24912 -> 'hello'
+      11 -> ','
+   24169 -> 'world'
+Decoded: hello,world</code></pre>
+
+                        <pre><code>Enter some text: helloworld
+Token IDs: [10844, 192256]
+Token count: 2
+   10844 -> 'hell'
+  192256 -> 'oworld'
+Decoded: helloworld</code></pre>
+
+                        <pre><code>Enter some text: thisisamadeupword
+Token IDs: [851, 276, 313, 973, 817, 1801]
+Token count: 6
+     851 -> 'this'
+     276 -> 'is'
+     313 -> 'am'
+     973 -> 'ade'
+     817 -> 'up'
+    1801 -> 'word'
+Decoded: thisisamadeupword</code></pre>
+
+                        <p>
+                            Notice that the tokens don't always follow the expected words boundaries.
+                        </p>
+
+                        <p>
+                            I've created <a href="https://github.com/twarsop/tiktoken-example" target="_blank">this repo</a> that contains all the code and setup for this example.
                         </p>
 
                         <h2>The End</h2>
