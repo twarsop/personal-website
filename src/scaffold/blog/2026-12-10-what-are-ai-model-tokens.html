@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>What are AI Model Tokens?</title>
+        {{{ head_blog.html }}}
+    </head>
+    <body>
+        <div class="page">
+            {{{ header.html }}}
+
+            <nav class="nav-desktop">
+                <div class="desktop container">
+                    <h3 class="name">TOM WARSOP</h3>
+                    <ul class="layout">
+                        <li><a href="../index.html">HOME</a></li>
+                        <li><a href="../aboutme.html">ABOUT ME</a></li>
+                        <li><a href="../blog.html" class="selected">BLOG</a></li>
+                        <li><a href="../projects.html">PROJECTS</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            {{{ mobile_menu_burger.html }}}
+
+            <div class="clear-both"></div>
+
+            <div class="container content layout" style="position: relative;">
+                {{{ mobile_menu_items_blog.html }}}
+
+                <article class="article">
+                    <header class="article-head">
+                        <a class="cue" href="../blog.html"><span aria-hidden="true">&larr;</span> All posts</a>
+                        <h1>What are AI Model Tokens?</h1>
+                        <time class="lead" datetime="2026-12-10">2026/12/10</time>
+                        <ul class="tags" aria-label="Tags">
+                            <li>AI</li>
+                            <li>Tokens</li>
+                        </ul>
+                    </header>
+
+                    <div class="prose">
+                        <h2>Introduction</h2>
+
+                        <p>
+                            One of the usage metrics you might see when using AI agents/models/LLMs (whatever you want to refer to them as) is tokens. But what is a token?
+                        </p>
+
+                        <p>
+                            To try and put it simply, it's the basic unit of language that a model reads or writes. Think of it as a chunk of text, sort of like a word. But it might not be a whole word. It could be part of a word. It's a middle ground between single letters and whole words. Common words may be turned into a single token, rare words may be split into many tokens.
+                        </p>
+
+                        <p>
+                            But it goes further, a model doesn't use these "word" tokens directly, it actually converts them into IDs based on the vocabulary in the tokeniser it uses. This goes the other way too for the output. The following diagram explains all of the above in a bit more detail.
+                        </p>
+
+                        <img class="diagram" style="width:80%" src="img/2026-12-10-what-are-ai-model-tokens/tokenisation.svg" />
+
+                        <p>
+                            One thing to be careful of is that input and output tokens are often billed at different rates, with output tokens usually costing more. Also, the input doesn't just have to be your latest message. In a chat with a model, the whole conversation could be sent each time. When this happens the number of input tokens grows with every message, even if what you type is short.
+                        </p>
+
+                        <p>
+                            Tokens are not standardised across AI models or providers because each model's tokeniser will have been trained on a different data set to try to create an optimal vocabulary of tokens. There is a balance that needs to be struck when choosing the size of the vocabulary. A small, fine-grained vocabulary (close to single letters) means each piece of text is split into lots of tokens, so it is slower and costs more to process. A large vocabulary (closer to whole words) means fewer tokens per piece of text, but it makes the model bigger, and rare words get very few training examples. Modern tokenisers sit somewhere in the middle, and they can always fall back to smaller pieces, so they can handle any text, even words they've never seen. Also, different models could be targeted at different use cases and so the tokeniser trained on specific data sets to be optimal.
+                        </p>
+
+                        <p>
+                            We can actually demonstrate how this tokenisation works using <a href="https://github.com/openai/tiktoken" target="_blank">OpenAI's tiktoken tokenisation library</a>. We can use this library to create a very simple script:
+                        </p>
+
+                        <pre><code>import tiktoken
+
+if __name__ == "__main__":
+    # Pick an encoding, "o200k_base" is used by recent (12/2026) OpenAI models
+    enc = tiktoken.get_encoding("o200k_base")
+    
+    text = input("Enter some text: ")
+    
+    # Text -> list of integer token IDs
+    tokens = enc.encode(text)
+    print(f"Token IDs: {tokens}")
+    print(f"Token count: {len(tokens)}")
+
+    # See which piece of text each token represents
+    for t in tokens:
+        piece = enc.decode_single_token_bytes(t).decode("utf-8", errors="replace")
+        print(f"{t:>8} -> {piece!r}")
+
+    # Token IDs -> text (round-trips back to the original)
+    print(f"Decoded: {enc.decode(tokens)}")</code></pre>
+
+                        <p>
+                            And then we can execute the script and see what the tokeniser produces from the input:
+                        </p>
+
+                        <pre><code>Enter some text: hello world
+Token IDs: [24912, 2375]
+Token count: 2
+   24912 -> 'hello'
+    2375 -> ' world'
+Decoded: hello world</code></pre>
+
+                        <pre><code>Enter some text: hello,world
+Token IDs: [24912, 11, 24169]
+Token count: 3
+   24912 -> 'hello'
+      11 -> ','
+   24169 -> 'world'
+Decoded: hello,world</code></pre>
+
+                        <pre><code>Enter some text: helloworld
+Token IDs: [10844, 192256]
+Token count: 2
+   10844 -> 'hell'
+  192256 -> 'oworld'
+Decoded: helloworld</code></pre>
+
+                        <pre><code>Enter some text: thisisamadeupword
+Token IDs: [851, 276, 313, 973, 817, 1801]
+Token count: 6
+     851 -> 'this'
+     276 -> 'is'
+     313 -> 'am'
+     973 -> 'ade'
+     817 -> 'up'
+    1801 -> 'word'
+Decoded: thisisamadeupword</code></pre>
+
+                        <p>
+                            Notice that the tokens don't always follow the expected word boundaries.
+                        </p>
+
+                        <p>
+                            I've created <a href="https://github.com/twarsop/tiktoken-example" target="_blank">this repo</a> that contains all the code and setup for the above example so you can run it yourself.
+                        </p>
+
+                        <h2>The End</h2>
+
+                        <p>
+                            Tokens are the basic unit an AI model works in. They are what you're billed for, and they set the limit on how much a model can read and write in one go. Because every model has its own tokeniser, the same piece of text can be a different number of tokens (and so a different cost) on different models. Hopefully, the next time you see a token count, you'll have a better idea of what is actually being counted.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            {{{ footer_blog.html }}}
+        </div>
+        <script src="../mobile-menu.js"></script>
+    </body>
+</html>
