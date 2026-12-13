@@ -750,9 +750,18 @@ footer .footer-container {
 }
 
 .post:hover .link,
-.post .link:focus-visible {
+.post .link:focus-visible{
   color: var(--colour-amber);
   outline: none;
+}
+
+.post:hover .lead,
+.post:hover .tags {
+    color: var(--colour-amber);
+}
+
+.post:hover .tags li {
+    border-color: var(--colour-amber);
 }
 
 .post .link:focus-visible::after {
