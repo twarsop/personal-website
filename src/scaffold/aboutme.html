@@ -481,11 +481,13 @@
                 allTimeLanguageStatsData.push(allTimeLanguageStats[i].percentage);
             }
 
+            // single source of language colours, shared by both charts
             const PALETTE = {
                 "Python": "#d946ef", "Jupyter Notebook": "#f59e0b", "CSS": "#a855f7",
                 "JS": "#22d3ee", "HTML": "#fb7185", "C#": "#818cf8",
                 "Markdown": "#fbbf24", "YML": "#2dd4bf", "CSHTML": "#e879f9",
-                "SQL": "#fb923c", "Dockerfile": "#60a5fa", "Makefile": "#c4b5fd"
+                "SQL": "#fb923c", "Dockerfile": "#60a5fa", "Makefile": "#c4b5fd",
+                "Shell": "#4ade80", "Jinja": "#a3e635", "TOML": "#94a3b8"
             };
 
             const valueLabels = {
@@ -590,12 +592,6 @@
                 }
             }
 
-            const colours = [
-                "#d946ef", "#f59e0b", "#a855f7", "#22d3ee", "#fb7185",
-                "#818cf8", "#fbbf24", "#2dd4bf", "#e879f9", "#fb923c",
-                "#60a5fa", "#c4b5fd", "#229999", "#666666", "#2C3E50"
-            ].reverse();
-
             const RADIUS = 6;
             const MIN_PX = 3;              // a segment must be this wide to count as an end
 
@@ -660,7 +656,7 @@
             var datasets = [];
 
             keep.forEach((language) => {
-                const colour = colours.pop();
+                const colour = PALETTE[language];
                 datasets.push({
                     label: language,
                     backgroundColor: colour,
