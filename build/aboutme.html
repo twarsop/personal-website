@@ -630,32 +630,6 @@
                 }
             }
 
-            const RADIUS = 6;
-            const MIN_PX = 3;              // a segment must be this wide to count as an end
-
-            const endsOnly = (ctx) => {
-                const { dataIndex, datasetIndex, chart } = ctx;
-
-                const area = chart.chartArea;
-                if (!area) return 0;                       // first paint, before layout
-                const minPct = (MIN_PX / area.width) * 100;
-
-                const visible = chart.data.datasets
-                    .map((ds, i) => ({ i, v: ds.data[dataIndex] || 0 }))
-                    .filter(d => d.v >= minPct)
-                    .map(d => d.i);
-
-                if (!visible.length) return 0;
-
-                const first = visible[0];
-                const last  = visible[visible.length - 1];
-
-                if (datasetIndex === first && datasetIndex === last) return RADIUS;
-                if (datasetIndex === first) return { topLeft: RADIUS, bottomLeft: RADIUS };
-                if (datasetIndex === last)  return { topRight: RADIUS, bottomRight: RADIUS };
-                return 0;
-            };
-
             const OTHER_THRESHOLD = 0.5;   // a language-year below this is folded into Other
             const OTHER_MIN       = 0.4;   // below this, Other itself isn't worth drawing
 
@@ -700,8 +674,6 @@
                     backgroundColor: colour,
                     pointStyle: roundedSwatch(colour),
                     data: keptData[language],
-                    borderRadius: endsOnly,
-                    borderSkipped: false,
                 });
             });
 
@@ -713,8 +685,6 @@
                     backgroundColor: OTHER_COLOUR,
                     pointStyle: roundedSwatch(OTHER_COLOUR),
                     data: otherData,
-                    borderRadius: endsOnly,
-                    borderSkipped: false,
                 });
             }
 
