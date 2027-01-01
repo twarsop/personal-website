@@ -550,6 +550,9 @@
                 }
             };
 
+            // round the axis up to the next 5% so the longest bar always fits
+            const allTimeAxisMax = Math.ceil(Math.max(...allTimeLanguageStatsData) / 5) * 5;
+
             allTimeLanguageStatsChart = new Chart(document.getElementById("allTimeLanguageStatsChart").getContext("2d"), {
                 type: "bar",
                 data: {
@@ -571,13 +574,14 @@
                     },
                     responsive: true,
                     maintainAspectRatio: false,
+                    layout: { padding: { right: 40 } },    // room for the longest bar's value label
                     plugins: {
                         legend: { display: false },
                         title: { display: false }
                     },
                     scales: {
                         x: {
-                            max: 30,
+                            max: allTimeAxisMax,
                             ticks: {
                                 stepSize: 5,
                                 color: "#6f6683",
@@ -590,6 +594,14 @@
                             border: { display: false },
                         },
                         y: {
+                            // Chart.js caps this at half the chart, which clips long names on mobile
+                            afterFit(scale) {
+                                scale.ctx.save();
+                                scale.ctx.font = "12px Inter, system-ui, sans-serif";
+                                const widest = Math.max(...languages.map(l => scale.ctx.measureText(l).width));
+                                scale.ctx.restore();
+                                scale.width = Math.max(scale.width, widest + 14);
+                            },
                             ticks: {
                                 color: "#9d94b0",
                                 font: { family: "Inter, system-ui, sans-serif", size: 12 },
